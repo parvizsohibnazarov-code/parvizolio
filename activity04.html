@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Activity 4: Working with Sensors — Kamikaze Car</title>
+    <link rel="stylesheet" href="./project.css">
+</head>
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="./index.html" class="active">Home</a>
+        </nav>
+    </header>
+
+    <div class="proj-container">
+
+        <h1 class='proj-header'>Project Portfolio</h1>
+
+        <div class="proj-img-container">
+            <img src="./images/activity4.jpg" alt="LEGO SPIKE Prime Kamikaze Car with a front-facing distance sensor">
+        </div>
+
+        <h2 class='proj-header'>Activity 4: Working with Sensors — Kamikaze Car</h2>
+
+        <div class="proj-desc">
+            <h3>Executive Summary</h3>
+            <p>For this activity, Pedro and I had fifteen minutes to build a LEGO SPIKE Prime robot that used an input method to control its motors. We chose an ultrasonic distance sensor and created the “Kamikaze Car,” which scans by spinning, detects an object within 50 cm, then drives toward it with increasing speed.</p>
+
+            <h3>Key Technical Features &amp; Engineering Principles</h3>
+            <h4>1. Hardware and Sensor Layout</h4>
+            <ul>
+                <li><strong>Differential drive:</strong> The SPIKE Prime Hub forms the chassis, with drive motors on ports C and D.</li>
+                <li><strong>Forward-facing detection:</strong> An ultrasonic distance sensor on port A is mounted at the front between the motors.</li>
+            </ul>
+
+            <h4>2. Sensor-Driven Scan and Approach</h4>
+            <p>The robot uses two phases: it first spins while checking for an object in its detection range, then stops turning and moves toward the detected object. This demonstrates how sensor input can trigger a change in the robot's behavior.</p>
+
+            <h4>3. Non-Linear Speed Control</h4>
+            <p>The described program increases forward speed as the detected object gets closer, using a quadratic relationship and limiting the speed to 800 degrees per second. The stated starting speed is 200 degrees per second.</p>
+
+            <h3>Safety Note</h3>
+            <p>The supplied program intentionally left its stop condition commented out, so the robot could continue moving if the sensor lost the object or as it reached the target. For safety, runnable code is not included here. Keep this design away from people, pets, and fragile objects; test robots with a functioning stop condition in a clear, controlled area.</p>
+
+            <h3>Project Specifications</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Feature</th>
+                        <th scope="col">Specification</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Collaborators</th>
+                        <td>Parviz and Pedro</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Controller</th>
+                        <td>LEGO SPIKE Prime Hub</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Drive motors</th>
+                        <td>Left motor on port C; right motor on port D</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Sensor input</th>
+                        <td>Ultrasonic distance sensor on port A</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Detection range</th>
+                        <td>Up to 500 mm (50 cm)</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Velocity range</th>
+                        <td>200 to 800 degrees per second, with a quadratic increase</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Build time</th>
+                        <td>15 minutes</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</body>
+</html>
