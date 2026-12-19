@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Final Project: S.T.A.R.B.I.R.D.</title>
+	<link rel="stylesheet" href="./project.css">
+</head>
+<body>
+
+	<header class="header">
+		<nav class="navbar">
+			<a href="./index.html" class="active">Home</a>
+		</nav>
+	</header>
+
+	<div class="proj-container">
+
+		<h1 class='proj-header'>Project Portfolio</h1>
+
+		<div class="proj-img-container">
+			<img src="./images/project16.jpg" alt="The four-person team standing behind the S.T.A.R.B.I.R.D. turret and block-tower game at the final presentation">
+		</div>
+
+		<h2 class='proj-header'>Final Project: S.T.A.R.B.I.R.D.</h2>
+
+		<div class="proj-desc">
+			<h3>Project Overview</h3>
+			<p>S.T.A.R.B.I.R.D. is an interactive, Angry Birds-inspired game created for young children. Players aim a LEGO SPIKE Prime turret by moving a hand in front of a camera and activate the launcher with a closed-fist gesture. The goal is to knock down a tower of wooden blocks.</p>
+			<p>The project team was Faisal Al-Rashid, Brendan Desrosiers, Pedro Quartiero, and Parviz Sohibnazarov. The intended audience included young children, so the team designed the main interaction around two gestures rather than a joystick or text-based controls.</p>
+
+			<h3>Turret and Base</h3>
+			<p>The turret uses a two-wheel mechanism to accelerate and launch a projectile. Its launch angle is fixed, while the assembly turns horizontally. The base supports the turret and contains the rotation hardware, allowing the upper assembly to move while the platform stays still.</p>
+			<div class="proj-img-container">
+				<img src="./images/project16-02.jpg" alt="The LEGO turret standing on its yellow base in the makerspace">
+				<p>The assembled turret and its supporting base.</p>
+			</div>
+			<p>The first launcher concept used a rubber band to pull back a projectile sled. The LEGO structure strained under the load, so the team changed to the two-wheel design. When the wheels were difficult to align, a 3D-printed projectile was shaped to fit their profile. The base's gear system also required troubleshooting.</p>
+			<div class="proj-img-container">
+				<img src="./images/project16-03.jpg" alt="Close-up of the turret base's gears and rotation mechanism">
+				<p>Close-up of the base's horizontal rotation gears.</p>
+			</div>
+
+			<h3>Camera and Gesture Controls</h3>
+			<p>A laptop camera supplies the visual input. The Python control software uses MediaPipe hand landmarks to recognize hand position and gestures. Horizontal hand movement sets the turret's aiming direction; making a fist triggers a launch. A shot is triggered by the change from an open hand to a closed fist, and a reload delay prevents rapid repeated commands.</p>
+			<p>The aiming point is the base of the middle finger, which stays near the center of the palm as the hand closes. Its position in the camera frame is converted to an aiming angle and smoothed over time to reduce jitter. The fist detector checks four fingers, excluding the thumb, and ignores a hand that is partly outside the camera frame.</p>
+			<div class="proj-img-container">
+				<img src="./images/project16-05.jpg" alt="S.T.A.R.B.I.R.D. during a demonstration with the block tower and a player making a fist">
+				<p>During the demonstration, hand gestures controlled the turret while the block tower served as the target.</p>
+			</div>
+
+			<h3>Software Development and Integration</h3>
+			<p>The control software was built and tested in small phases, beginning with the camera display and then adding hand detection, aiming, gesture recognition, and a picture-based tutorial. That step-by-step approach made it easier to isolate bugs, including handling frames with no detected hand and preventing false fist detections when landmarks fell outside the image.</p>
+			<p>The laptop communicates with the SPIKE Prime hubs over USB using pySerial. The base hub controls horizontal aiming, while the turret hub operates the launcher. Testing commands directly at a hub prompt helped identify motor-control issues that were not visible from the laptop.</p>
+			<p>The turret was carried to the lab for an early code test.</p>
+			<div class="proj-img-container">
+				<img src="./images/project16-04.jpg" alt="The turret being carried to the lab in a blue CEEO tote bag">
+				<p>Transporting the turret and block materials to the lab.</p>
+			</div>
+			<p>The tutorial uses pictures and progress indicators to teach children how to aim and make the launch gesture. The launcher stays disabled during the tutorial so players can practice the controls first.</p>
+
+			<h3>Challenges and User Testing</h3>
+			<ul>
+				<li><strong>Hand tracking:</strong> The team addressed empty detection results, jitter in the aim position, and false landmarks when a hand moved partly out of frame.</li>
+				<li><strong>Hub communication:</strong> Some hub command failures were not reported back to the laptop, so commands were tested directly at the hub prompt.</li>
+				<li><strong>Launch timing:</strong> Rapid gestures could send launch commands faster than the hub could process them. A reload delay made shots more deliberate and improved responsiveness.</li>
+				<li><strong>Child usability:</strong> Some children used the controls easily, while others were confused. The team noted that the tested children had a wide range of developmental stages.</li>
+			</ul>
+
+			<h3>Future Improvements</h3>
+			<p>With more development time, the team identified vertical aiming, software limits for the turret's physical rotation, an on-screen reload indicator, automatic USB-port detection, and a celebration screen after the tutorial as possible improvements.</p>
+
+			<h3>Project Specifications</h3>
+			<ul>
+				<li><strong>Platform:</strong> LEGO SPIKE Prime with a Python-based camera control system</li>
+				<li><strong>Team:</strong> Faisal Al-Rashid, Brendan Desrosiers, Pedro Quartiero, and Parviz Sohibnazarov</li>
+				<li><strong>Input:</strong> Camera-based hand tracking and gesture recognition</li>
+				<li><strong>Aiming:</strong> Horizontal turret rotation controlled by hand position</li>
+				<li><strong>Launch gesture:</strong> Closing an open hand into a fist</li>
+				<li><strong>Game objective:</strong> Knock down a tower of wooden blocks</li>
+			</ul>
+
+			<h3>Final Presentation</h3>
+			<p>The final setup brought the turret, camera-control laptop, projectiles, and block tower together for the presentation.</p>
+			<div class="proj-img-container">
+				<img src="./images/project16-07.jpg" alt="The final presentation table with the turret, laptop, projectiles, and block tower">
+			</div>
+		</div>
+
+	</div>
+
+</body>
+</html>
